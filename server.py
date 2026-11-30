@@ -22,7 +22,7 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 from pydantic import Field
 
-mcp = FastMCP("mi-investing")
+mcp = FastMCP("mcp-investing")
 # httpx logs every request URL at INFO level, and the URL carries the API key: silence it.
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
@@ -31,7 +31,7 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 # ---------------------------------------------------------------------------
 BASE = "https://financialmodelingprep.com/stable"
 API_KEY = os.environ.get("FMP_API_KEY", "").strip()
-HEADERS = {"User-Agent": "mi-investing-mcp/0.1 (personal, educational use)"}
+HEADERS = {"User-Agent": "mcp-investing/0.1 (personal, educational use)"}
 
 SYMBOL_DESC = (
     "Stock ticker as FMP writes it. US without suffix (AAPL, MSFT); other markets with a "

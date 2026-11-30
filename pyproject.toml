@@ -1,5 +1,5 @@
 [project]
-name = "mi-investing"
+name = "mcp-investing"
 version = "0.1.0"
 description = "Educational MCP server for querying stock fundamentals (ratios, financial statements, estimates) via the Financial Modeling Prep API"
 requires-python = ">=3.10"

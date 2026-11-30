@@ -1,4 +1,4 @@
-# mi-investing
+# mcp-investing
 
 A minimal **MCP** (Model Context Protocol) server that lets Claude or any other MCP client query **stock fundamentals** — valuation ratios, financial statements, analyst estimates and financial health scores — through the official [Financial Modeling Prep](https://financialmodelingprep.com) (FMP) API.
 
@@ -35,8 +35,8 @@ Example prompt: *"Is Microsoft expensive compared to its own history? Compare it
 Requirements: Python 3.10+, [uv](https://docs.astral.sh/uv/) and a free FMP API key (sign up at financialmodelingprep.com → Dashboard → API key).
 
 ```bash
-git clone https://github.com/ikermu01/mi-investing.git
-cd mi-investing
+git clone https://github.com/ikermu01/mcp-investing.git
+cd mcp-investing
 uv sync
 ```
 
@@ -44,12 +44,12 @@ The key is passed as the `FMP_API_KEY` environment variable. **Don't commit it**
 
 ## Connect it to your client
 
-Replace `/path/to/mi-investing` with the folder of this project (on Windows use `/`, e.g. `C:/Users/your-user/mi-investing`) and `YOUR_KEY` with your FMP key.
+Replace `/path/to/mcp-investing` with the folder of this project (on Windows use `/`, e.g. `C:/Users/your-user/mcp-investing`) and `YOUR_KEY` with your FMP key.
 
 ### Claude Code
 
 ```bash
-claude mcp add mi-investing -s user -e FMP_API_KEY=YOUR_KEY -- uv --directory /path/to/mi-investing run server.py
+claude mcp add mcp-investing -s user -e FMP_API_KEY=YOUR_KEY -- uv --directory /path/to/mcp-investing run server.py
 ```
 
 ### OpenCode
@@ -58,9 +58,9 @@ claude mcp add mi-investing -s user -e FMP_API_KEY=YOUR_KEY -- uv --directory /p
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "mi-investing": {
+    "mcp-investing": {
       "type": "local",
-      "command": ["uv", "--directory", "/path/to/mi-investing", "run", "server.py"],
+      "command": ["uv", "--directory", "/path/to/mcp-investing", "run", "server.py"],
       "environment": { "FMP_API_KEY": "YOUR_KEY" },
       "enabled": true
     }
@@ -73,9 +73,9 @@ claude mcp add mi-investing -s user -e FMP_API_KEY=YOUR_KEY -- uv --directory /p
 ```json
 {
   "mcpServers": {
-    "mi-investing": {
+    "mcp-investing": {
       "command": "uv",
-      "args": ["--directory", "/path/to/mi-investing", "run", "server.py"],
+      "args": ["--directory", "/path/to/mcp-investing", "run", "server.py"],
       "env": { "FMP_API_KEY": "YOUR_KEY" }
     }
   }
