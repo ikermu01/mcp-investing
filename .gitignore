@@ -1,0 +1,7 @@
+# Entornos virtuales
+.venv*/
+venv/
+# Caché y descargas locales
+__pycache__/
+.cache/
+downloads/
